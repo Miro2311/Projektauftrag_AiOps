@@ -50,7 +50,7 @@ jobs:
       - name: SBOM (CycloneDX)
         run: uvx --from cyclonedx-bom cyclonedx-py requirements SupplyChain/requirements.lock --of JSON -o sbom.cdx.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sbom
           path: sbom.cdx.json
