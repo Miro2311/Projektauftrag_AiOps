@@ -62,9 +62,6 @@ wären hier nicht sinnvoll, weil es weder ein Dockerfile noch eigene Modellgewic
 - **Begründung:** Die Aufgabe verlangt eine *kontinuierliche* Überprüfung. Da Render direkt aus
   dem GitHub-Repo deployt (Aufgabe 1.2), ist GitHub der richtige Ort dafür: Ein roter Check zeigt
   vor dem Deployment, dass etwas nicht stimmt.
-- **Empfehlung für Render:** Build-Command auf
-  `pip install --require-hashes -r SupplyChain/requirements.lock` umstellen, damit auch in der
-  Cloud nur die geprüften Pakete installiert werden.
 
 ## 3. Ausführen
 
