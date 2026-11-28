@@ -22,6 +22,8 @@ python SupplyChain/supply_chain_check.py hashes   # Hash-Manifest nach gewollter
 
 ## Abgabe-ZIP und Hash
 
+Das ZIP enthält Projektdokumentation, Screenvideos und Projektpräsentation (Ordner `Abgabe_AIOps_Miro_Blenke`).
+
 ```bash
-git archive -o ../Abgabe_AIOps.zip HEAD && sha256sum ../Abgabe_AIOps.zip
+cd "Ai Operations" && zip -r Abgabe_AIOps_Miro_Blenke.zip Abgabe_AIOps_Miro_Blenke && sha256sum Abgabe_AIOps_Miro_Blenke.zip
 ```
