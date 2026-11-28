@@ -3,5 +3,4 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 request.json
-Abgabe_*.zip
-Abgabe_*.zip.sha256
+SupplyChain/reports/
