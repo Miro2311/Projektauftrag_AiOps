@@ -6,7 +6,7 @@ PyPI-Paketen und den eigenen Dateien.
 
 | Prüfung | Umsetzung | Begründung |
 |---|---|---|
-| Hash-Pinning | `requirements.lock`: alle 15 Pakete (auch die 11 transitiven) mit fester Version und SHA-256 | Manipulierte oder ausgetauschte Pakete werden bei `pip install --require-hashes` abgelehnt, lokal und in der Cloud wird dasselbe installiert |
+| Hash-Pinning | `requirements.lock`: alle 16 Pakete (auch die 12 transitiven) mit fester Version und SHA-256 | Manipulierte oder ausgetauschte Pakete werden bei `pip install --require-hashes` abgelehnt, lokal und in der Cloud wird dasselbe installiert |
 | Schwachstellen-Scan | `pip-audit` gegen die OSV-/PyPI-Advisory-Datenbank | Findet bekannte CVEs in den Abhängigkeiten. Ergebnis: keine bekannten Schwachstellen |
 | SBOM | CycloneDX-Stückliste aller Pakete | Bei einer neuen CVE ist sofort klar, ob das Projekt betroffen ist |
 | Artefakt-Hashes | `artefakt_hashes.sha256` für Code, Requirements, Lockfile und AzureML-Datensätze | Erkennt Dateien, die gleich heissen, aber verändert wurden (schon ein einzelnes Leerzeichen) |
