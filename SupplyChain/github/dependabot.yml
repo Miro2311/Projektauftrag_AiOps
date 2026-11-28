@@ -1,0 +1,12 @@
+# Dependabot meldet neue Versionen / Sicherheitsupdates fuer die Python-Pakete
+# und die verwendeten GitHub Actions automatisch als Pull Request.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/DevOps"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

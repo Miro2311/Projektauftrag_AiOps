@@ -1,0 +1,56 @@
+# Aufgabe 3.1 – kontinuierliche Supply-Chain-Pruefung der Ableitungsrechner-API
+# Laeuft bei jedem Push / Pull Request auf main und zusaetzlich jeden Montag,
+# damit auch neu veroeffentlichte CVEs fuer unveraenderte Abhaengigkeiten auffallen.
+name: Supply-Chain-Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v6
+
+      # 1) Integritaet: Code, Requirements, Lockfile und Datensaetze gegen das Hash-Manifest pruefen
+      - name: Artefakt-Hashes pruefen
+        run: sha256sum -c SupplyChain/artefakt_hashes.sha256
+
+      # 2) Lockfile muss zu DevOps/requirements.txt passen (kein unbemerktes Abweichen)
+      - name: Lockfile aktuell?
+        run: |
+          uv pip compile DevOps/requirements.txt --generate-hashes --universal \
+            --python-version 3.12 --quiet -o /tmp/requirements.lock
+          diff <(grep -v '^#' SupplyChain/requirements.lock) <(grep -v '^#' /tmp/requirements.lock)
+
+      # 3) Installation nur mit exakt passenden Paket-Hashes (wie im Deployment)
+      - name: Installation mit --require-hashes
+        run: pip install --require-hashes -r SupplyChain/requirements.lock
+
+      # 4) Bekannte Schwachstellen (OSV / PyPI Advisory Database)
+      - name: pip-audit
+        run: uvx pip-audit -r SupplyChain/requirements.lock --require-hashes --disable-pip --desc
+
+      # 5) SBOM erzeugen und als Build-Artefakt ablegen
+      - name: SBOM (CycloneDX)
+        run: uvx --from cyclonedx-bom cyclonedx-py requirements SupplyChain/requirements.lock --of JSON -o sbom.cdx.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cdx.json
